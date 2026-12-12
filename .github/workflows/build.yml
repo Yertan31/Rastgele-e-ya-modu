@@ -8,7 +8,8 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - name: Build JAR
-                run: unzip -o EverythingCanDropAnything-kaynak.zip && chmod +x gradlew && ./gradlew build --no-daemon
+            - name: Build JAR
+        run: unzip -o EverythingCanDropAnything-kaynak.zip && chmod +x gradlew && ./gradlew build --no-daemon
       - uses: actions/upload-artifact@v4
         with: { name: mod-jar, path: build/libs/*.jar }
       - name: Test on a real Forge server
